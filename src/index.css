@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  [dir='rtl'] body,
+  [dir='rtl'] .font-serif {
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+  }
+}
+
+/* Custom museum editorial scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 114, 104, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 114, 104, 0.48);
+}
+
+/* Style-specific ambient micro-animations (60fps GPU composited) */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1.0) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-1.4%, -0.8%, 0); }
+  100% { transform: scale(1.0) translate3d(0, 0, 0); }
+}
+
+@keyframes goldSweep {
+  0% { transform: translateX(-120%) skewX(-22deg); opacity: 0; }
+  35% { opacity: 0.42; }
+  65% { opacity: 0.42; }
+  100% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+}
+
+@keyframes inkDrift {
+  0% { transform: translate3d(-4%, 2%, 0) scale(1.02); opacity: 0.25; }
+  50% { transform: translate3d(4%, -2%, 0) scale(1.08); opacity: 0.45; }
+  100% { transform: translate3d(-4%, 2%, 0) scale(1.02); opacity: 0.25; }
+}
+
+@keyframes floatDust {
+  0% { transform: translate3d(0, 8px, 0); opacity: 0; }
+  25% { opacity: 0.75; }
+  75% { opacity: 0.75; }
+  100% { transform: translate3d(14px, -22px, 0); opacity: 0; }
+}
+
+@keyframes scanlineMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 48px; }
+}
+
+@keyframes filmFlicker {
+  0%, 100% { opacity: 0.14; }
+  25% { opacity: 0.22; }
+  50% { opacity: 0.11; }
+  75% { opacity: 0.19; }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 11s ease-in-out infinite;
+}
+
+.animate-gold-sweep {
+  animation: goldSweep 4.2s ease-in-out infinite;
+}
+
+.animate-ink-drift {
+  animation: inkDrift 7s ease-in-out infinite;
+}
+
+.animate-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  animation: scanlineMove 2.8s linear infinite;
+}
+
+.animate-film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 0);
+  background-size: 3px 3px;
+  animation: filmFlicker 0.35s steps(2) infinite;
+}
+
+/* Specimen card subtle textures for Live UI Mini-Preview */
+.ui-pattern-grid {
+  background-image: linear-gradient(to right, rgba(128, 128, 128, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 128, 128, 0.11) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.ui-pattern-dots {
+  background-image: radial-gradient(rgba(128, 128, 128, 0.22) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.ui-pattern-scanline {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}

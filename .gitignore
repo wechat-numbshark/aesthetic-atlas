@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+personal-aesthetics/node_modules/
+
+# Build outputs
+dist/
+personal-aesthetics/dist/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+.env.local
