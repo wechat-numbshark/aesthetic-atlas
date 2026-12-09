@@ -697,6 +697,51 @@ export default function App() {
         )}
       </main>
 
+      <footer className="mt-12 border-t border-stone-200/90 dark:border-stone-800 bg-white/70 dark:bg-stone-950/70 backdrop-blur">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-600 dark:text-stone-400">
+          <div className="space-y-1">
+            <div className="font-semibold text-stone-900 dark:text-stone-100">
+              Aesthetic Atlas · Open Source by Neo (<a href="https://buildwithneo.cn/" target="_blank" rel="noreferrer" className="underline hover:text-amber-700 dark:hover:text-amber-400">buildwithneo.cn</a>)
+            </div>
+            <div>
+              350 Visual &amp; UI Styles · 350 2.5D Depth Maps · 12 Languages (incl. Arabic RTL) · 4-Track Prompt Engine
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/personal/"
+              className="inline-flex items-center gap-1 rounded-full bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 px-3 py-1.5 font-medium hover:opacity-90 transition"
+            >
+              Personal Aesthetics OS →
+            </a>
+            <a
+              href="https://github.com/wechat-numbshark/aesthetic-atlas"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 px-3 py-1.5 font-medium hover:border-stone-900 dark:hover:border-stone-300 transition"
+            >
+              ★ Star on GitHub
+            </a>
+            <a
+              href="https://buildwithneo.cn/#contact"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 px-3 py-1.5 font-medium hover:border-stone-900 dark:hover:border-stone-300 transition"
+            >
+              Collaborate / Sponsor
+            </a>
+            <a
+              href="https://x.com/WakeAlen"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 px-3 py-1.5 font-medium hover:border-stone-900 dark:hover:border-stone-300 transition"
+            >
+              @WakeAlen
+            </a>
+          </div>
+        </div>
+      </footer>
+
       {/* Modals */}
       <StyleDetailModal
         style={activeStyle}
