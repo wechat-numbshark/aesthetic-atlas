@@ -69,14 +69,84 @@ export function toTraditional(text: string): string {
   return out;
 }
 
-function detectInitialLocale(): LocaleCode {
+const GEO_SESSION_KEY = 'aesthetic-atlas-geo-locale';
+
+const COUNTRY_TO_LOCALE: Record<string, LocaleCode> = {
+  CN: 'zh-CN',
+  TW: 'zh-TW', HK: 'zh-TW', MO: 'zh-TW',
+  JP: 'ja',
+  KR: 'ko',
+  SA: 'ar', AE: 'ar', EG: 'ar', QA: 'ar', KW: 'ar', OM: 'ar', BH: 'ar',
+  JO: 'ar', LB: 'ar', IQ: 'ar', MA: 'ar', DZ: 'ar', TN: 'ar', YE: 'ar',
+  LY: 'ar', SD: 'ar', PS: 'ar', SY: 'ar',
+  FR: 'fr', BE: 'fr', MC: 'fr', LU: 'fr',
+  ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es',
+  EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es', HN: 'es', PY: 'es',
+  SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es',
+  DE: 'de', AT: 'de', CH: 'de', LI: 'de',
+  RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru',
+  BR: 'pt', PT: 'pt', AO: 'pt', MZ: 'pt',
+  IT: 'it', SM: 'it', VA: 'it',
+};
+
+function normalizeLocaleParam(raw: string | null): LocaleCode | null {
+  if (!raw) return null;
+  const x = raw.trim();
+  if (LOCALE_MAP[x as LocaleCode]) return x as LocaleCode;
+  const low = x.toLowerCase();
+  if (low === 'zh' || low === 'zh-cn' || low === 'zh-hans') return 'zh-CN';
+  if (low === 'zh-tw' || low === 'zh-hk' || low === 'zh-hant') return 'zh-TW';
+  const base = low.split('-')[0] as LocaleCode;
+  if (LOCALE_MAP[base]) return base;
+  return null;
+}
+
+function hasExplicitLocale(): boolean {
   try {
+    if (normalizeLocaleParam(new URLSearchParams(window.location.search).get('lang'))) return true;
     const saved = localStorage.getItem(STORAGE_KEY) as LocaleCode | null;
-    if (saved && LOCALE_MAP[saved]) return saved;
+    if (saved && LOCALE_MAP[saved]) return true;
   } catch {
     // ignore
   }
-  return 'zh-CN';
+  return false;
+}
+
+function detectBrowserLocale(): LocaleCode {
+  try {
+    const list = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
+    for (const item of list) {
+      const low = item.toLowerCase();
+      if (/^zh-(tw|hk|mo)|hant/.test(low)) return 'zh-TW';
+      if (low.startsWith('zh')) return 'zh-CN';
+      const base = low.split('-')[0] as LocaleCode;
+      if (LOCALE_MAP[base]) return base;
+    }
+  } catch {
+    // ignore
+  }
+  return 'en';
+}
+
+function detectInitialLocale(): LocaleCode {
+  try {
+    const fromUrl = normalizeLocaleParam(new URLSearchParams(window.location.search).get('lang'));
+    if (fromUrl) return fromUrl;
+    const saved = localStorage.getItem(STORAGE_KEY) as LocaleCode | null;
+    if (saved && LOCALE_MAP[saved]) return saved;
+    const cachedGeo = sessionStorage.getItem(GEO_SESSION_KEY) as LocaleCode | null;
+    if (cachedGeo && LOCALE_MAP[cachedGeo]) return cachedGeo;
+  } catch {
+    // ignore
+  }
+  return detectBrowserLocale();
+}
+
+function countryToLocale(country?: string): LocaleCode | null {
+  if (!country) return null;
+  const cc = country.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(cc)) return null;
+  return COUNTRY_TO_LOCALE[cc] ?? 'en';
 }
 
 interface I18nContextValue {
@@ -120,6 +190,52 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
     document.documentElement.dir = locale.dir;
     document.title = t.siteTitle;
   }, [lang, locale.dir, t.siteTitle]);
+
+  // Auto-detect visitor locale from IP on first visit (when no ?lang= or manual selection)
+  useEffect(() => {
+    if (hasExplicitLocale()) return;
+    try {
+      if (sessionStorage.getItem(GEO_SESSION_KEY)) return;
+    } catch {
+      // ignore
+    }
+    let cancelled = false;
+    (async () => {
+      let cc = '';
+      try {
+        const r = await fetch('/api/geo');
+        if (r.ok) {
+          const j = await r.json();
+          cc = j?.country || '';
+        }
+      } catch {
+        // fallback for local dev or static hosts
+      }
+      if (!cc) {
+        try {
+          const r2 = await fetch('https://api.country.is/');
+          if (r2.ok) {
+            const j2 = await r2.json();
+            cc = j2?.country || '';
+          }
+        } catch {
+          // ignore
+        }
+      }
+      const mapped = countryToLocale(cc);
+      if (!cancelled && mapped && !hasExplicitLocale()) {
+        try {
+          sessionStorage.setItem(GEO_SESSION_KEY, mapped);
+        } catch {
+          // ignore
+        }
+        setLangState(mapped);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const value = useMemo<I18nContextValue>(() => {
     const getCategoryName = (id: StyleCategoryId) => CATEGORY_I18N[lang][id]?.name ?? id;
