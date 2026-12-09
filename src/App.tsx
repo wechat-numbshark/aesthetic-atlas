@@ -709,16 +709,10 @@ export default function App() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <a
-              href="/personal/"
-              className="inline-flex items-center gap-1 rounded-full bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 px-3 py-1.5 font-medium hover:opacity-90 transition"
-            >
-              Personal Aesthetics OS →
-            </a>
-            <a
               href="https://github.com/wechat-numbshark/aesthetic-atlas"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 px-3 py-1.5 font-medium hover:border-stone-900 dark:hover:border-stone-300 transition"
+              className="inline-flex items-center gap-1 rounded-full bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 px-3 py-1.5 font-medium hover:opacity-90 transition"
             >
               ★ Star on GitHub
             </a>
@@ -729,6 +723,14 @@ export default function App() {
               className="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 px-3 py-1.5 font-medium hover:border-stone-900 dark:hover:border-stone-300 transition"
             >
               Collaborate / Sponsor
+            </a>
+            <a
+              href="https://tact-works.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-full border border-stone-300 dark:border-stone-700 px-3 py-1.5 font-medium hover:border-stone-900 dark:hover:border-stone-300 transition"
+            >
+              Tact Works (JP)
             </a>
             <a
               href="https://x.com/WakeAlen"

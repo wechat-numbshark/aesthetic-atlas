@@ -3,14 +3,13 @@
 # Aesthetic Atlas · 视觉审美与风格图谱系统
 
 **Same Scene, 350 Worlds — An Open-Source Visual & UI Aesthetic Encyclopedia**  
-**同一场景，350 种美学世界 — 开源视觉艺术、UI 风格与个人审美操作系统**
+**同一场景，350 种美学世界 — 开源视觉艺术、UI 风格与 4 轨提示词图谱系统**
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-atlas.buildwithneo.cn-181715?style=for-the-badge&logo=vercel&logoColor=white)](https://atlas.buildwithneo.cn/)
-[![Personal Aesthetics OS](https://img.shields.io/badge/Personal_Aesthetics_OS-Try_Live-B45309?style=for-the-badge)](https://atlas.buildwithneo.cn/personal/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](./LICENSE)
 [![Built by Neo](https://img.shields.io/badge/Built_by-Neo_(buildwithneo.cn)-2563EB?style=for-the-badge)](https://buildwithneo.cn/)
 
-[English](#english) · [简体中文](#简体中文) · [日本語](#日本語) · [Online Demo](https://atlas.buildwithneo.cn/) · [Personal Aesthetics OS](https://atlas.buildwithneo.cn/personal/) · [Collaborate & Sponsor](#collaborate--sponsor--合作与打赏)
+[English](#english) · [简体中文](#简体中文) · [日本語](#日本語) · [Online Demo](https://atlas.buildwithneo.cn/) · [Collaborate & Sponsor](#collaborate--sponsor--合作与打赏)
 
 <br />
 
@@ -38,12 +37,10 @@ Every designer, indie hacker, filmmaker, and AI creator struggles with the same 
 | **4-Track Professional Prompt Engine** | One-click copyable prompts structured for **Image Generation (Midjourney / FLUX / SD)**, **Video Motion**, **Web / Frontend UI Design Systems**, and **Design DNA Tokens**. |
 | **Timeline, Advisor & 4-Way Compare** | Explore aesthetics chronologically, get scenario-based recommendations (brand web, game, product, editorial), or compare up to 4 styles side-by-side. |
 | **12 Languages + Full Arabic RTL** | Built-in localization across 12 languages including native Right-to-Left (RTL) layout for Arabic. |
-| **Personal Aesthetics OS (`/personal/`)** | Companion lifestyle & personal taste web app in [`personal-aesthetics/`](./personal-aesthetics) — live at [atlas.buildwithneo.cn/personal/](https://atlas.buildwithneo.cn/personal/). |
 
 ### Live Online Demo
 
 - **Aesthetic Atlas (350 Styles)**: 👉 **[https://atlas.buildwithneo.cn/](https://atlas.buildwithneo.cn/)**
-- **Personal Aesthetics OS**: 👉 **[https://atlas.buildwithneo.cn/personal/](https://atlas.buildwithneo.cn/personal/)**
 
 ### Run Locally
 
@@ -52,17 +49,9 @@ Requires Node.js 18+.
 ```bash
 git clone https://github.com/wechat-numbshark/aesthetic-atlas.git
 cd aesthetic-atlas
-
-# 1. Run Aesthetic Atlas (350 styles)
 npm ci
 npm run dev
 # -> http://127.0.0.1:5173
-
-# 2. Run Personal Aesthetics OS (companion app)
-cd personal-aesthetics
-npm ci
-npm run dev
-# -> http://127.0.0.1:5174
 ```
 
 ---
@@ -73,7 +62,7 @@ npm run dev
 
 做前端 UI、做 AI 生图/视频、做品牌视觉时，最难的往往不是执行，而是**准确说出并定义“那种高级感到底是什么风格”**。
 
-**Aesthetic Atlas** 用一套极致的对照实验解决了这个问题：把**完全相同的基准场景**（石拱桥、河畔小屋、柳树与旅人小猫），分别以 **350 种人类视觉艺术、手工艺材质、动漫影视与数字 UI 风格** 完整重绘，并全部配齐 **350 张 Depth-Anything-V2 2.5D 景深深度图**、**实时 UI 风格组件预览**、**4 轨专业提示词引擎**、**12 国语言（含阿拉伯语 RTL）**，还附带独立的 **个人生活审美操作系统（Personal Aesthetics OS）**。
+**Aesthetic Atlas** 用一套极致的对照实验解决了这个问题：把**完全相同的基准场景**（石拱桥、河畔小屋、柳树与旅人小猫），分别以 **350 种人类视觉艺术、手工艺材质、动漫影视与数字 UI 风格** 完整重绘，并全部配齐 **350 张 Depth-Anything-V2 2.5D 景深深度图**、**实时 UI 风格组件预览**、**4 轨专业提示词引擎** 与 **12 国语言（含阿拉伯语 RTL）**。
 
 ### 核心特性
 
@@ -82,7 +71,7 @@ npm run dev
 - **作品 / 实时 UI 双模式切换**：一键切到 Live UI，直接看该美学风格如何落地为网页配色、排版与界面组件。
 - **4 轨专业提示词一键复制**：覆盖 AI 绘画提示词、视频运镜提示词、前端/UI 设计系统规范与视觉 DNA 参数。
 - **历史时间轴 · 场景顾问 · 四宫格对比工作台**：按年代漫游艺术史、按业务场景选风格、支持 4 种风格并排细看。
-- **附带个人审美系统**：访问 [atlas.buildwithneo.cn/personal/](https://atlas.buildwithneo.cn/personal/) 即可在线体验。
+- **免费在线体验**：访问 [atlas.buildwithneo.cn](https://atlas.buildwithneo.cn/) 即可直接在浏览器交互探索。
 
 ---
 
@@ -95,8 +84,8 @@ npm run dev
 - **350枚の高解像度アートワーク（1024×768）＋350枚の Depth-Anything-V2 2.5D深度マップ**
 - **リアルタイム 2.5D パララックス表示 ＆ ライブ UI プレビュー切替**
 - **4トラック AI プロンプトエンジン**（画像生成・動画演出・Web/UI設計・ビジュアルDNA）
-- **12言語対応（日本語・英語・中国語・アラビア語 RTL など）＋ パーソナル美学 OS 併設**
-- 👉 オンライン体験：**[https://atlas.buildwithneo.cn/](https://atlas.buildwithneo.cn/)** ／ **[パーソナル美学 OS](https://atlas.buildwithneo.cn/personal/)**
+- **12言語対応（日本語・英語・中国語・アラビア語 RTL など）**
+- 👉 オンライン体験：**[https://atlas.buildwithneo.cn/](https://atlas.buildwithneo.cn/)**
 
 ---
 
